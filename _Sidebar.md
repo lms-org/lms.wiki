@@ -1,4 +1,4 @@
 # Table of Contents
 
-  * **Developer's Guide**
+  * **[[Developer's Guide|Home]]**
     * [[Introduction|Introduction]]
