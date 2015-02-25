@@ -1,1 +1,1 @@
-Logger
+Use it instead of printf or std::cout.
