@@ -4,5 +4,5 @@
     * [[Introduction|Introduction]]Goals & Features
       * [[Goals & Features|Goals & Features]]
       * [[Featured|Featured]]
-        * [[Featured Libs&|Featured Libs]]
-        * [[Featured Modules&|Featured Modules]]
+        * [[Featured Libs|Featured Libs]]
+        * [[Featured Modules|Featured Modules]]
