@@ -1,4 +1,4 @@
 //TODO
 
 #Usefull stuff
-  * [[Logger]|[Logger]]
+  * [[Logger|Logger]]
