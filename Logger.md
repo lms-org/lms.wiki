@@ -4,7 +4,9 @@ Then why do we need a logging framework? A logging framework can provide logging
 
 ## Overview
 
-The LMS logging framework introduces the logging levels DEBUG, INFO, WARN and ERROR in this order.
+Each logging message consists of three parts: level, tag and message. The logging level describes the importance of the logging message. The tag is used for filtering. In modules the tag is always prepended by the module name.
+
+The LMS logging framework uses the logging levels DEBUG, INFO, WARN and ERROR in this order.
 
 ## Using the logger in modules
 
