@@ -1,14 +1,14 @@
-Use it instead of printf or std::cout.
-
 Logging helps a user or developer to find out what the program does during runtime. Usually you are printing on the console or into a logging file. This is can be done via printf in C or std::cout in C++.
 
-Then why do we need a logging framework? 
+Then why do we need a logging framework? A logging framework can provide logging levels, filtering, formatted output (coloring, timestamps) and logging targets (terminal, file, socket). Therefore, use it instead of printf!
 
 ## Overview
 
-This logging levels are available: DEBUG, INFO, WARN and ERROR.
+The LMS logging framework introduces the logging levels DEBUG, INFO, WARN and ERROR in this order.
 
 ## Using the logger in modules
+
+Each module provides it's own logger instance, named logger. You can use it initialize(), cycle() and deinitialize() but not in constructor and destructor.
 
 ## How to set logging filters via command line arguments
 
