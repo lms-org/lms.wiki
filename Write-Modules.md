@@ -4,11 +4,11 @@ At first you should know what a [[Module|Module]] means in LMS
 
 Structure:
  * modules
-  * <MODULE>
+  * MODULE
    * CMakeLists.txt
 or
  * modules
-  * <MODULE_CONTAINER>
+  * MODULE_CONTAINER
    * CMakeLists.txt
    * <MODULE>
     * CMakeLists.txt
