@@ -1,1 +1,34 @@
 Use it instead of printf or std::cout.
+
+Logging helps a user or developer to find out what the program does during runtime. Usually you are printing on the console or into a logging file. This is can be done via printf in C or std::cout in C++.
+
+Then why do we need a logging framework? 
+
+## Overview
+
+This logging levels are available: DEBUG, INFO, WARN and ERROR.
+
+## Using the logger in modules
+
+## How to set logging filters via command line arguments
+
+If you don't know yet, you can get all available command line arguments via
+
+    core/lms --help
+
+### Filter by a minimum logging level
+
+````sh
+# DEBUG messages will be ignored, INFO and above will be printed.
+core/lms --logging-min-level=INFO
+````
+
+### Filter by tag prefix.
+
+````sh
+# Only logging messages beginning with scheduler in the tag will be printed.
+core/lms --logging-prefix=scheduler
+# You can have more than one prefix filter.
+# Atleast one prefix filter has to match, otherwise the logging message will be ignored.
+core/lms --logging-prefix=scheduler --logging-prefix=console_wait
+````
