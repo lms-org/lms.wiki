@@ -7,6 +7,7 @@ One module:
  * modules
    * MODULE1
      * CMakeLists.txt
+
 Two modules in one module container
  * modules
   * MODULE_CONTAINER
