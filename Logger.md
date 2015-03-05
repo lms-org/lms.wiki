@@ -14,7 +14,9 @@ This logging levels are available: DEBUG, INFO, WARN and ERROR.
 
 If you don't know yet, you can get all available command line arguments via
 
-    core/lms --help
+````sh
+core/lms --help
+````
 
 **Filter by a minimum logging level**
 
@@ -26,12 +28,14 @@ core/lms --logging-min-level=INFO
 core/lms
 ````
 
-**Filter by tag prefix.**
+**Filter by tag prefix**
 
 ````sh
 # Only logging messages beginning with scheduler in the tag will be printed.
 core/lms --logging-prefix=scheduler
+
 # You can have more than one prefix filter.
-# Atleast one prefix filter has to match, otherwise the logging message will be ignored.
+# Atleast one prefix filter has to match, otherwise the
+# logging message will be ignored.
 core/lms --logging-prefix=scheduler --logging-prefix=console_wait
 ````
