@@ -2,8 +2,7 @@
 
 ####Using git:
 All modules and libraries are availabel via git.
-You add them to your git-repo as submodules:
-//TODO write command
+Just go in the libraries or modules directory (lms/external/...) and clone the repo
 
 
 ####Via copy-paste:
