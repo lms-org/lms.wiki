@@ -3,7 +3,8 @@ LMS is created for reusing and extending code that you are someone else already 
 
 ###Write own code
 ####How to write a Module
+//TODO
 ####How to write a Library
-
+//TODO
 ###Usefull stuff
   * [[Logger|Logger]]
