@@ -24,7 +24,8 @@ int a = 5; float b = 7.3;
 logger.warn() << "Current value: " << a << " Next value: " << b;
 
 // multiline error message
-logger.error() << "This is line No. " << 1 << std::endl << "This is the second line";
+logger.error() << "This is line No. " << 1 << std::endl
+    << "This is the second line";
 ````
 
 ## How to set logging filters via command line arguments
