@@ -10,6 +10,23 @@ The LMS logging framework introduces the logging levels DEBUG, INFO, WARN and ER
 
 Each module provides it's own logger instance, named logger. You can use it initialize(), cycle() and deinitialize() but not in constructor and destructor.
 
+Use the C++ stream pattern to print all kinds of values: std::string, int, long, double, short, char, char*...
+
+````c++
+// debug message
+logger.debug() << "Debug message";
+
+// info message with tag
+logger.info("checkValue") << "This is a warning!";
+
+// warning message combination of strings and numbers
+int a = 5; float b = 7.3;
+logger.warn() << "Current value: " << a << " Next value: " << b;
+
+// multiline error message
+logger.error() << "This is line No. " << 1 << std::endl << "This is the second line";
+````
+
 ## How to set logging filters via command line arguments
 
 If you don't know yet, you can get all available command line arguments via
