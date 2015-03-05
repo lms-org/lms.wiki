@@ -9,6 +9,6 @@
     * [[Setting up Development Environment|Setting up Development Environment]]
     * [[How to use LMS|How to use LMS]]
         * [[Include Libs & Modules|Include Libraries & Modules]]
-        * Write
+        * [[Write own code|Write own code]]
           * [[Write Libs|Write Libs]]
           * [[Write Modules|Write Modules]]
