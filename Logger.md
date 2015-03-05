@@ -16,14 +16,17 @@ If you don't know yet, you can get all available command line arguments via
 
     core/lms --help
 
-### Filter by a minimum logging level
+**Filter by a minimum logging level**
 
 ````sh
 # DEBUG messages will be ignored, INFO and above will be printed.
 core/lms --logging-min-level=INFO
+
+# If you don't set the --logging-min-level option all messages will be printed.
+core/lms
 ````
 
-### Filter by tag prefix.
+**Filter by tag prefix.**
 
 ````sh
 # Only logging messages beginning with scheduler in the tag will be printed.
