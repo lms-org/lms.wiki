@@ -40,13 +40,13 @@ Examples:
 * the binaries are located in the <moduleContainer>/socketclient and <moduleContainer>socketserver
 ````xml
 <modules>
-	<module>
-		<name>socket_server</name>
-		<path>socketclient</path>
-	</module>
-        <module>
-		<name>socket_client</name>
-		<path>socketclient</path>
-	</module>
+    <module>
+        <name>socket_server</name>
+        <path>socketclient</path>
+    </module>
+    <module>
+        <name>socket_client</name>
+        <path>socketclient</path>
+    </module>
 </modules>
 ````
