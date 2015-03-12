@@ -1,4 +1,4 @@
-#loadConfig.xl
+#loadConfig.xml
  * located config in lms/external/modules/<moduleContainer>/
 
 Values used:
