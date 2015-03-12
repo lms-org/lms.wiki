@@ -27,12 +27,12 @@ Examples:
 <modules>
     <module>
         <name>camera_importer_1</name>
-            <libname>camera_importer</libname>
+        <libname>camera_importer</libname>
     </module>
     <module>
         <name>camera_importer_2</name>
-            <libname>camera_importer</libname>
-	</module>
+        <libname>camera_importer</libname>
+    </module>
 </modules>
 ````
 
