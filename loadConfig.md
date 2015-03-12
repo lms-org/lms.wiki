@@ -8,8 +8,9 @@ Values used:
    * has to be the same as in the CMakeLists.txt add_library(libname ...)
  * path: local path from the moduleContainer to the directory that contains the binary
  
-It can look like:
-
+Examples:
+* name is the same as the libname
+* the binary is located in the <moduleContainer>
 ````xml
 <?xml version="1.0"?>
 <modules>
@@ -17,7 +18,10 @@ It can look like:
 		<name>mymodule</name>
 	</module>
 </modules>
+````
 
+ * There are two modules available that share one binary
+ * the binary is located in the <moduleContainer>
 ````xml
 <?xml version="1.0"?>
 <modules>
@@ -32,6 +36,8 @@ It can look like:
 </modules>
 ````
 
+* name is the same as the libname
+* the binaries are located in the <moduleContainer>/socketclient and <moduleContainer>socketserver
 ````xml
 <modules>
 	<module>
