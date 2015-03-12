@@ -10,14 +10,16 @@ Values used:
  
 It can look like:
 
-    <?xml version="1.0"?>
+````xml
+<?xml version="1.0"?>
 <modules>
 	<module>
 		<name>mymodule</name>
 	</module>
 </modules>
 
-    <?xml version="1.0"?>
+````xml
+<?xml version="1.0"?>
 <modules>
 	<module>
 		<name>camera_importer_1</name>
@@ -28,6 +30,9 @@ It can look like:
 		<libname>camera_importer</libname>
 	</module>
 </modules>
+````
+
+````xml
 <modules>
 	<module>
 		<name>socket_server</name>
@@ -38,3 +43,4 @@ It can look like:
 		<path>socketclient</path>
 	</module>
 </modules>
+````
