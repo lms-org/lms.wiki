@@ -30,7 +30,8 @@ logger.error() << "This is line No. " << 1 << std::endl
     << "This is the second line";
 
 // similar to error() but calls perror() additionally
-// can be useful if you use standard or linux APIs instead of calling the raw perror() function
+// can be useful if you use standard or linux APIs instead
+// of calling the raw perror() function
 logger.perror("Read from file") << "during file read";
 ````
 
@@ -64,14 +65,16 @@ core/lms --help
 # DEBUG messages will be ignored, INFO and above will be printed.
 core/lms --logging-min-level=INFO
 
-# If you don't set the --logging-min-level option all messages will be printed.
+# If you don't set the --logging-min-level option
+# all messages will be printed.
 core/lms
 ````
 
 **Filter by tag prefix**
 
 ````sh
-# Only logging messages beginning with scheduler in the tag will be printed.
+# Only logging messages beginning with scheduler
+# in the tag will be printed.
 core/lms --logging-prefix=scheduler
 
 # You can have more than one prefix filter.
