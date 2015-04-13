@@ -28,6 +28,10 @@ logger.warn() << "Current value: " << a << " Next value: " << b;
 // multiline error message
 logger.error() << "This is line No. " << 1 << std::endl
     << "This is the second line";
+
+// similar to error() but calls perror() additionally
+// can be useful if you use standard or linux APIs instead of calling the raw perror() function
+logger.perror("Read from file") << "during file read";
 ````
 
 ## Benchmark code blocks
