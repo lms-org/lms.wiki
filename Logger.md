@@ -30,6 +30,22 @@ logger.error() << "This is line No. " << 1 << std::endl
     << "This is the second line";
 ````
 
+## Benchmark code blocks
+
+You can measure the time a code blocks needs for executing by using time()/timeEnd() before
+and after the block. Both methods expect a string identifier that must be equals if both calls belong together meaning they enclose a block. 
+
+The following code will emit a DEBUG message containing the measured time (here it will be something around 1000000 us).
+
+````c++
+logger.time("example");
+
+// do something time intensive (like a sleep)
+sleep(1);
+
+logger.timeEnd("example");
+````
+
 ## How to set logging filters via command line arguments
 
 If you don't know yet, you can get all available command line arguments via
