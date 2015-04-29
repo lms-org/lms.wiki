@@ -18,7 +18,7 @@ XML is a well-known extensible document format that's easy to parse and already 
 </framework>
 ````
 
-## Example framework_conf.xml
+## Example scheduler.xml
 ````xml
 <framework>
   <module>
