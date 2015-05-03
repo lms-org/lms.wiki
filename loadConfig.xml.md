@@ -1,3 +1,4 @@
+@DEPRECATED
 #loadConfig.xml
  * located config in lms/external/modules/<moduleContainer>/
 
