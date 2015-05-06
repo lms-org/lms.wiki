@@ -62,11 +62,11 @@ Enable config file monitoring. If config files change during execution the corre
 
 Enable 
 
-## \<modulesToLoad\>
+## \<modulesToEnable\>
 All modules that should be loaded and executed.
 - attribute **logLevel**: default log level for all modules (See attribute logLevel of \<module\>)
 
 **\<module\>**
-- attribute **logLevel**: minimum log level for the module (defaults to attribute logLevel of \<modulesToLoad\>)
+- attribute **logLevel**: minimum log level for the module (defaults to attribute logLevel of \<modulesToEnable\>)
 - *content*: module name (See loadConfig.xml)
 
