@@ -46,6 +46,7 @@ XML is a well-known extensible document format that's easy to parse and already 
 **\<maxThreadCount\>**
 
 Size of the thread pool that executes the modules. Currently only the value 1 is valid because multi-threading is not yet implemented.
+- *content* - number of threads, e.g. 1
 
 **\<clock\>**
 
@@ -53,6 +54,13 @@ Has the same functionality as the deprecated scheduler module: Make sure a given
 - attribute **enabled**: true/false, Only if enabled the clock has any effect on the execution
 - attribute **unit**: hz/ms/us, Unit of the cycle rate (hertz, milli seconds, micro seconds)
 - *content*: cycle rate (conversion example: 100 hz == 10 ms == 10000 us)
+
+**\configMonitor\>**
+
+Enable config file monitoring. If config files change during execution the corresponding module configs are updated.
+- *content* - true/false to enable or disable
+
+Enable 
 
 ## \<modulesToLoad\>
 All modules that should be loaded and executed.
