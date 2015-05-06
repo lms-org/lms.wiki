@@ -55,7 +55,7 @@ Has the same functionality as the deprecated scheduler module: Make sure a given
 - attribute **unit**: hz/ms/us, Unit of the cycle rate (hertz, milli seconds, micro seconds)
 - *content*: cycle rate (conversion example: 100 hz == 10 ms == 10000 us)
 
-**\configMonitor\>**
+**<\configMonitor\>**
 
 Enable config file monitoring. If config files change during execution the corresponding module configs are updated.
 - *content* - true/false to enable or disable
