@@ -42,7 +42,7 @@ XML is a well-known extensible document format that's easy to parse and already 
 </framework>
 ````
 
-## \<executionManager\>
+## \<executionManager\> (deprecating \<execution\>)
 **\<maxThreadCount\>**
 
 Size of the thread pool that executes the modules. Currently only the value 1 is valid because multi-threading is not yet implemented.
@@ -60,9 +60,7 @@ Has the same functionality as the deprecated scheduler module: Make sure a given
 Enable config file monitoring. If config files change during execution the corresponding module configs are updated.
 - *content* - true/false to enable or disable
 
-Enable 
-
-## \<modulesToEnable\>
+## \<modulesToEnable\> (deprecating \<modulesToLoad\>)
 All modules that should be loaded and executed.
 - attribute **logLevel**: default log level for all modules (See attribute logLevel of \<module\>)
 
@@ -70,3 +68,14 @@ All modules that should be loaded and executed.
 - attribute **logLevel**: minimum log level for the module (defaults to attribute logLevel of \<modulesToEnable\>)
 - *content*: module name (See loadConfig.xml)
 
+## \<module\>
+For each module that should be available there must be a module node.
+
+**\<name\>**
+- *content*: Name of the module (used inside \<modulesToEnable\>)
+
+**\<realName\>**
+- *content*: Real name of the module (If you instantiate modules multiple times you should use this tag to inform the framework where to look for the shared library.) On linux this will look for the shared library at ${BUILD}/external/modules/${realName}/lib${realName}.so
+
+**\<libpath\>**
+- *content*: Path relative to ${BUILD}/external/modules/. Don't include the file name, that's what \<libname\> is for.
