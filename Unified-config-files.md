@@ -43,6 +43,7 @@ XML is a well-known extensible document format that's easy to parse and already 
 
 ## \<execution\>
 _Deprecating \<executionManager\>_
+
 **\<maxThreadCount\>**
 
 Size of the thread pool that executes the modules. Currently only the value 1 is valid because multi-threading is not yet implemented.
