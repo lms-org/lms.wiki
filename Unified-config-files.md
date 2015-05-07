@@ -2,7 +2,10 @@ Starting with the idea of config repos a unified configuration file was needed. 
 
 XML is a well-known extensible document format that's easy to parse and already used to configure different applications.
 
-## Example framework_conf.xml
+## Example
+
+_framework_conf.xml_
+
 ````xml
 <framework>
   <execution>
@@ -27,7 +30,8 @@ XML is a well-known extensible document format that's easy to parse and already 
 </framework>
 ````
 
-## Example scheduler.xml
+_scheduler.xml_
+
 ````xml
 <framework>
   <module>
