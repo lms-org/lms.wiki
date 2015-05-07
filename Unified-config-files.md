@@ -82,10 +82,11 @@ For each module that should be available there must be a module node.
 **\<libpath\>**
 - *content*: Path relative to ${BUILD}/external/modules/. Don't include the file name, that's what \<libname\> is for. If \<libpath\> is omitted then it defaults to \<name\>. On linux this will look for the shared library at ${BUILD}/external/modules/${libpath}/lib${libname}.so.
 
-**\writePriority\>**
+**\<writePriority\>**
 - *content*: Integer, defaults to 0. This priority is used when two modules have write access to a datachannel. The module with the higher priority will be executed earlier in the cycle.
 
 **\<channelMapping\>**
+
 If a module requests access to a datachannel then the request can be redirected to another channel with this tag.
 - attribute **from**: Requested datachannel
 - attribute **to**: Redirect to this datachannel
