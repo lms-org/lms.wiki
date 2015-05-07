@@ -1,4 +1,3 @@
-# Unified config files
 Starting with the idea of config repos a unified configuration file was needed. This new file type includes the old framework_conf.xml, loadConfig.xml and the various *.lconf files.
 
 XML is a well-known extensible document format that's easy to parse and already used to configure different applications.
@@ -82,3 +81,19 @@ For each module that should be available there must be a module node.
 
 **\<libpath\>**
 - *content*: Path relative to ${BUILD}/external/modules/. Don't include the file name, that's what \<libname\> is for. If \<libpath\> is omitted then it defaults to \<name\>. On linux this will look for the shared library at ${BUILD}/external/modules/${libpath}/lib${libname}.so.
+
+**\writePriority\>**
+- *content*: Integer, defaults to 0. This priority is used when two modules have write access to a datachannel. The module with the higher priority will be executed earlier in the cycle.
+
+**\<channelMapping\>**
+If a module requests access to a datachannel then the request can be redirected to another channel with this tag.
+- attribute **from**: Requested datachannel
+- attribute **to**: Redirect to this datachannel
+
+**\<config\>**
+- attribute **name**: Name of the config, defaults to "default"
+- attribute **src**: Path relative to the current file. The given file will be read as a LCONF file. If the src attribute is given then the node's content is ignored.
+- *content*: Nodes containing config parameter.
+
+## \<include\>
+- attribute **src**: Path relative to the current file. The given file will be read as a unified XML config file.
