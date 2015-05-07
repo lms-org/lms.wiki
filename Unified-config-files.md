@@ -41,7 +41,8 @@ XML is a well-known extensible document format that's easy to parse and already 
 </framework>
 ````
 
-## \<executionManager\> (deprecating \<execution\>)
+## \<execution\>
+_Deprecating \<executionManager\>_
 **\<maxThreadCount\>**
 
 Size of the thread pool that executes the modules. Currently only the value 1 is valid because multi-threading is not yet implemented.
@@ -59,7 +60,9 @@ Has the same functionality as the deprecated scheduler module: Make sure a given
 Enable config file monitoring. If config files change during execution the corresponding module configs are updated.
 - *content* - true/false to enable or disable
 
-## \<modulesToEnable\> (deprecating \<modulesToLoad\>)
+## \<modulesToEnable\> 
+_Deprecating \<modulesToLoad\>_
+
 All modules that should be loaded and executed.
 - attribute **logLevel**: default log level for all modules (See attribute logLevel of \<module\>)
 
