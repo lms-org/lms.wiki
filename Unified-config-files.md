@@ -66,7 +66,7 @@ Has the same functionality as the deprecated scheduler module: Make sure a given
 Enable config file monitoring. If config files change during execution the corresponding module configs are updated.
 - *content* - true/false to enable or disable
 
-**\<profiling\>
+**\<profiling\>**
 Enable module profiling. Profiled data can be accessed via datachannel \"FRAMEWORK_INFO\" with data type lms::type::FrameworkInfo.
 - attribute **enabled**: true/false enable or disable
 
