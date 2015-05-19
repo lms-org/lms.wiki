@@ -14,7 +14,7 @@ Recommended packages:
 - doxygen
 - qtcreator
 
-# Requirements for OGRE
+## Requirements for OGRE
 
 [install_fw.sh](https://github.com/Phibedy/ogre_binding/blob/master/install_fw.sh)
 ````sh
