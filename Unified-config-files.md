@@ -106,8 +106,9 @@ If a module requests access to a datachannel then the request can be redirected 
 - attribute **to**: Redirect to this datachannel
 
 **\<config\>**
-- attribute **name**: Name of the config, defaults to "default"
-- attribute **src**: Path relative to the current file. The given file will be read as a LCONF file. If the src attribute is given then the node's content is ignored.
+- optional attribute **name**: Name of the config, defaults to "default"
+- optional attribute **src**: Path relative to the current file. The given file will be read as a LCONF file. If the src attribute is given then the node's content is ignored.
+- optional attribute **user**: The config is only parsed for the specified system users. A comma-separated list of usernames can be given.
 - *content*: Nodes containing config parameter.
 
 ## \<include\>
