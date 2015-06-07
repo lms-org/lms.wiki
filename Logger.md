@@ -56,18 +56,30 @@ logger.timeEnd("example");
 If you don't know yet, you can get all available command line arguments via
 
 ````sh
-core/lms --help
+./lms --help
 ````
+
+**Do not show any logging messages on stdout**
+````sh
+./lms --quiet
+````
+
+**Log all messages to a given file**
+````sh
+./lms --log-file=out.log
+````
+
+The file out.log will be created in the build folder.
 
 **Filter by a minimum logging level**
 
 ````sh
 # DEBUG messages will be ignored, INFO and above will be printed.
-core/lms --logging-min-level=INFO
+./lms --logging-min-level=INFO
 
 # If you don't set the --logging-min-level option
 # all messages will be printed.
-core/lms
+./lms
 ````
 
 **Filter by tag prefix**
@@ -75,10 +87,10 @@ core/lms
 ````sh
 # Only logging messages beginning with scheduler
 # in the tag will be printed.
-core/lms --logging-prefix=scheduler
+./lms --logging-prefix=scheduler
 
 # You can have more than one prefix filter.
 # Atleast one prefix filter has to match, otherwise the
 # logging message will be ignored.
-core/lms --logging-prefix=scheduler --logging-prefix=console_wait
+./lms --logging-prefix=scheduler --logging-prefix=console_wait
 ````
