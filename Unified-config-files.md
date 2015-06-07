@@ -9,6 +9,7 @@ _framework_conf.xml_
 ````xml
 <framework>
   <execution>
+    <multithreading enabled="true" threads="4" />
     <maxThreadCount> 1 </maxThreadCount>
     <clock enabled="true" unit="hz">100</clock>
     <configMonitor>true</configMonitor>
