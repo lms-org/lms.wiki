@@ -10,8 +10,8 @@ _framework_conf.xml_
 <framework>
   <execution>
     <multithreading enabled="true" threads="4" />
-    <clock enabled="true" unit="hz">100</clock>
-    <configMonitor>true</configMonitor>
+    <clock enabled="true" unit="hz" value="100" />
+    <configMonitor enabled="true" />
     <profiling enabled="false" />
   </execution>
   <modulesToEnable logLevel="INFO">
@@ -61,12 +61,12 @@ Size of the thread pool that executes the modules. Currently only the value 1 is
 Has the same functionality as the deprecated scheduler module: Make sure a given cycle-rate is followed by sleeping the remaining time or warn if a cycle was too long.
 - attribute **enabled**: true/false, Only if enabled the clock has any effect on the execution
 - attribute **unit**: hz/ms/us, Unit of the cycle rate (hertz, milli seconds, micro seconds)
-- *content*: cycle rate (conversion example: 100 hz == 10 ms == 10000 us)
+- attribute **value**: cycle rate (conversion example: 100 hz == 10 ms == 10000 us)
 
 **\<configMonitor\>**
 
 Enable config file monitoring. If config files change during execution the corresponding module configs are updated.
-- *content* - true/false to enable or disable
+- attribute **enabled** - true/false to enable or disable
 
 **\<profiling\>**
 
