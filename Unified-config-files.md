@@ -101,6 +101,9 @@ For each module that should be available there must be a module node.
 **\<writePriority\>**
 - *content*: Integer, defaults to 0. This priority is used when two modules have write access to a datachannel. The module with the higher priority will be executed earlier in the cycle.
 
+**\<executionType\>**
+- *content*: enum ONLY_MAIN_THREAD, NEVER_MAIN_THREAD. The module will be executed only on the main thread or only on threads in the thread pool. This is useful for modules using OGRE that should be executed only on main thread. Defaults to NEVER_MAIN_THREAD.
+
 **\<channelMapping\>**
 
 If a module requests access to a datachannel then the request can be redirected to another channel with this tag.
