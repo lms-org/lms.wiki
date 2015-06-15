@@ -1,4 +1,4 @@
-# Flags
+## Flags
 
 Flags allow conditional includes of XML fragments. The flags are checked in *\<if\>* tags.
 
@@ -17,4 +17,12 @@ Now the flags *norender* and *fun* are set. In XML you can check them like this:
 <if notSet="norender">
   <module>image_renderer</module>
 </if>
+````
+
+## Profiling
+
+Profiling is a framework feature that measures the execution time of all modules and the whole cycle and outputs the results on the logger.
+
+````
+./lms --profiling
 ````
