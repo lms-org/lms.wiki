@@ -9,7 +9,7 @@ Example:
 
 Now the flags *norender* and *fun* are set. In XML you can check them like this:
 
-````
+````xml
 <if set="fun">
   <include src="fun.xml" />
 </if>
@@ -23,6 +23,6 @@ Now the flags *norender* and *fun* are set. In XML you can check them like this:
 
 Profiling is a framework feature that measures the execution time of all modules and the whole cycle and outputs the results on the logger.
 
-````
+````sh
 ./lms --profiling
 ````
