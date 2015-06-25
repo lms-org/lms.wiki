@@ -118,3 +118,11 @@ If a module requests access to a datachannel then the request can be redirected 
 
 ## \<include\>
 - attribute **src**: Path relative to the current file. The given file will be read as a unified XML config file.
+
+## \<if\>
+The *if*-tags get preprocessed before any other XML parsing. The content is conditionally included or execluded to the XML content depending on the flags given on startup.
+- attribute **set**: a single flag. The flag must be set to evaluate the condition to true.
+- attribute **notSet**: a single flag. The flag must not be set to evaluate the condition to true.
+- attribute **anyOf**: comma-separated list of flags. One of the flags must be set to evaluate the condition to true.
+- attribute **allOf**: comma-separated list of flags. All of the flags must be set to evaluate the condition to true.
+- attribute **nothingOf**: comma-separated list of flags. None of the flags must be set to evaluate the condition to true.
