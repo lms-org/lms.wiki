@@ -1,6 +1,7 @@
 In a nutshell it's code that serves functions. Libraries are used by [[Modules|Module]]
 
-Each library is contained in its own git repository.
+In config repos they are contained in *external/libraries*. Each library is
+contained in its own git repository.
 
 The library's folder structure is standardized as followed:
 - **src** - The source folder containing \*.cpp files
@@ -28,6 +29,6 @@ set (HEADERS
   include/library/library_code.h
 )
 
-include_directories("include")
+include_directories(include)
 add_library(library_lib SHARED ${SOURCES} ${HEADERS})
 ````
