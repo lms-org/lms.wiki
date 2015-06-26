@@ -7,7 +7,7 @@ be in it's own git repository.
 
 The folder structure is standardized as followed:
 - **src** - folder containing \*.cpp files
-  - [[**interface.cpp**|interface.cpp]] - Interface for the framework
+  - **[[interface.cpp|interface.cpp]]** - Interface for the framework
 - **include** - folder containing \*.h files
 - **configes** - folder containing default \*.lconf and \*.xml files
 - **CMakeLists.txt** - Compile commands for CMake
@@ -21,7 +21,7 @@ set(SOURCES
   src/my_module.cpp
 )
 
-set (HEADERS
+set(HEADERS
   include/my_module.h
 )
 
