@@ -6,7 +6,7 @@ be in it's own git repository.
 
 The folder structure is standardized as followed:
 - **src** - folder containing \*.cpp files
-  - **[[interface.cpp|interface.cpp]]** - Interface for the framework
+  - **interface.cpp** - Interface for the framework
 - **include** - folder containing \*.h files
 - **configes** - folder containing default \*.lconf and \*.xml files
 - **CMakeLists.txt** - Compile commands for CMake
@@ -30,6 +30,34 @@ target_link_libraries(my_module PRIVATE lms imaging)
 ```
 
 The module should be linked with all libraries it's depending on and lms.
+
+## interface.cpp
+
+The interface.cpp is included in every module's source folder and is the
+interface between the core framework and a module.
+
+Example code:
+
+```c++
+#include <your_module.h>
+
+// prevent C++ name mangling
+extern "C" {
+
+/**
+ * @brief Interface to module
+ *
+ * @return pointer to a newly created module instance
+ */
+void* getInstance () {
+  // create a new instance of your module's main class.
+  return new YourModule();
+}
+
+}
+```
+
+The getInstance function will be called by `lms::Loader` during framework startup.
 
 ## Life cycle
 - bool initialize()
