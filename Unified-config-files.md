@@ -1,6 +1,9 @@
-Starting with the idea of config repos a unified configuration file was needed. This new file type includes the old framework_conf.xml, loadConfig.xml and the various *.lconf files.
+Starting with the idea of config repos a unified configuration file was needed.
+This new file type includes the old framework_conf.xml, loadConfig.xml and the
+various \*.lconf files.
 
-XML is a well-known extensible document format that's easy to parse and already used to configure different applications.
+XML is a well-known extensible document format that's easy to parse and already
+used to configure different applications.
 
 ## Example
 
@@ -26,7 +29,7 @@ _framework_conf.xml_
     <channelMapping from="IMAGE" to="RAW_CAMERA_IMAGE" />
     <config src="my_camera.lconf" />
   </module>
-	
+
   <include src="scheduler.xml" />
 </framework>
 ````
@@ -54,7 +57,7 @@ _Deprecating \<executionManager\>_
 Size of the thread pool that executes the modules. Currently only the value 1 is valid because multi-threading is not yet implemented.
 - attribute **enabled** - true/false to enable/disable this feature
 - attribute **threads** - number of threads to be created for the thread pool, e.g. 4
-(put 'auto' to use as many threads as your machine has CPU cores) 
+(put 'auto' to use as many threads as your machine has CPU cores)
 
 **\<clock\>**
 
@@ -73,7 +76,7 @@ Enable config file monitoring. If config files change during execution the corre
 Enable module profiling. Profiled data can be accessed via datachannel "FRAMEWORK_INFO" with data type lms::type::FrameworkInfo.
 - attribute **enabled**: true/false enable or disable
 
-## \<modulesToEnable\> 
+## \<modulesToEnable\>
 _Deprecating \<modulesToLoad\>_
 
 All modules that should be loaded and executed.

@@ -71,7 +71,7 @@ The getInstance function will be called by `lms::Loader` during framework startu
 - bool destroy()
   - Called before the module is removed from the execution-loop
 
-## Nesting modules
+## Nesting modules (TODO)
 There can be one or more modules inside the *ModuleContainer*-folder.
 For example you can have:
 - sockets (ModuleContainer)
@@ -79,3 +79,18 @@ For example you can have:
   - socketserver (Module)
 or
 - scheduler (ModuleContainer = Module)
+
+Structure:
+One module:
+ * modules
+   * MODULE1
+     * CMakeLists.txt
+
+Two modules in one module container
+ * modules
+  * MODULE_CONTAINER
+    * CMakeLists.txt
+    * MODULE1
+      * CMakeLists.txt
+    * MODULE2
+      * CMakeLists.txt
