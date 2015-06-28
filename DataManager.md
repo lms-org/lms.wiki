@@ -8,14 +8,14 @@ returns a pointer to `lms::DataManager`.
 For accessing data channels the following methods are available:
 
 ```c++
-template\<typename T\>
-const T\* readChannel(Module \*module, const std::string &name);
+template<typename T>
+const T* readChannel(Module *module, const std::string &name);
 
-template\<typename T\>
-T\* writeChannel(Module \*module, const std::string &name);
+template<typename T>
+T* writeChannel(Module *module, const std::string &name);
 
-template\<typename T\>
-T\* exclusiveWriteChannel(Module \*module, const std::string &name);
+template<typename T>
+T* exclusiveWriteChannel(Module *module, const std::string &name);
 ```
 
 All access methods return a pointer to the type that was given via the template
@@ -34,7 +34,8 @@ them
 2. Serialize or deserialize them to byte streams.
 
 Getting permissions to data channels is done with one the following methods:
-```
+
+```c++
 void getReadAccess(Module *module, const std::string &name);
 
 void getWriteAccess(Module *module, const std::string &name);
@@ -47,11 +48,12 @@ initialize the data channels and they do not return a pointer to the data
 channel object.
 
 The serialization itself is done with another pair of methods:
+
 ```c++
-bool serializeChannel(Module \*module, const std::string &name,
+bool serializeChannel(Module *module, const std::string &name,
   std::ostream &os);
 
-bool deserializeChannel(Module \*module, const std::string &name,
+bool deserializeChannel(Module *module, const std::string &name,
   std::istream &is);
 ```
 
