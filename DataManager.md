@@ -7,15 +7,15 @@ returns a pointer to `lms::DataManager`.
 # Accessing data channels
 For accessing data channels the following methods are available:
 
-```
-template<typename T>
-const T* readChannel(Module *module, const std::string &name);
+```c++
+template\<typename T\>
+const T\* readChannel(Module \*module, const std::string &name);
 
-template<typename T>
-T* writeChannel(Module *module, const std::string &name);
+template\<typename T\>
+T\* writeChannel(Module \*module, const std::string &name);
 
-template<typename T>
-T* exclusiveWriteChannel(Module *module, const std::string &name);
+template\<typename T\>
+T\* exclusiveWriteChannel(Module \*module, const std::string &name);
 ```
 
 All access methods return a pointer to the type that was given via the template
@@ -47,10 +47,12 @@ initialize the data channels and they do not return a pointer to the data
 channel object.
 
 The serialization itself is done with another pair of methods:
-```
-bool serializeChannel(Module *module, const std::string &name, std::ostream &os);
+```c++
+bool serializeChannel(Module \*module, const std::string &name,
+  std::ostream &os);
 
-bool deserializeChannel(Module *module, const std::string &name, std::istream &is);
+bool deserializeChannel(Module \*module, const std::string &name,
+  std::istream &is);
 ```
 
 For `serializeChannel()` the module needs read or write access to the data
