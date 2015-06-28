@@ -1,4 +1,3 @@
-
 Modules get initialized by the framework, get executed during cycle
 time and have access to data channels and configs.
 
@@ -15,7 +14,7 @@ The folder structure is standardized as followed:
 
 ## CMakeLists.txt
 Example:
-````cmake
+```
 set(SOURCES
   src/interface.cpp
   src/my_module.cpp
@@ -28,7 +27,7 @@ set(HEADERS
 include_directories(include)
 add_library(my_module MODULE ${SOURCES} ${HEADERS})
 target_link_libraries(my_module PRIVATE lms imaging)
-````
+```
 
 The module should be linked with all libraries it's depending on and lms.
 
@@ -45,7 +44,7 @@ The module should be linked with all libraries it's depending on and lms.
   - Called before the module is removed from the execution-loop
 
 ## Nesting modules
-There can be one or more modules inside the <ModuleContainer>-folder.
+There can be one or more modules inside the *ModuleContainer*-folder.
 For example you can have:
 - sockets (ModuleContainer)
   - socketclient (Module)
