@@ -10,7 +10,7 @@
         * [[DataManager|DataManager]]
         * [[ExecutionManager|ExecutionManager]]
         * [[Logger|Logger]]
-        * [[Command line interface|Command line interface]]
+        * [[Command line interface|CommandLineInterface]]
     * Config files
         * [[XML configs|Unified config files]]
     * [[How to use LMS|How to use LMS]]
