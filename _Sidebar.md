@@ -12,7 +12,7 @@
         * [[Logger|Logger]]
         * [[Command line interface|CommandLineInterface]]
     * Config files
-        * [[XML configs|Unified config files]]
+        * [[XML configs|XML files]]
         * [[LCONF configs|LCONF files]]
     * [[How to use LMS|How to use LMS]]
         * [[Include Libs & Modules|Include Libraries & Modules]]
