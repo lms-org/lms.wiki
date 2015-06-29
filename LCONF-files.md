@@ -6,7 +6,7 @@ The `*.lconf` format is a LMS specific key-value properties format.
 - Key-value pairs continue to the next line if last character is a `\`.
 - For value lists the values should be separated with `,`.
 - Whitespace charactes before and after equal sign and before and after the
-comma will be ignored.
+comma will be ignored. (Please consider issue #44)
 
 Example:
 
