@@ -11,6 +11,7 @@
         * [[ExecutionManager|ExecutionManager]]
         * [[Logger|Logger]]
         * [[Command line interface|CommandLineInterface]]
+        * [[Config monitor|ConfigMonitor]]
     * Config files
         * [[XML configs|XML files]]
         * [[LCONF configs|LCONF files]]
