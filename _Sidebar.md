@@ -12,7 +12,7 @@
         * [[Logger|Logger]]
         * [[Command line interface|CommandLineInterface]]
         * [[Config monitor|ConfigMonitor]]
-    * Config files
+    * [[Config files|Configs]]
         * [[XML configs|XML files]]
         * [[LCONF configs|LCONF files]]
     * [[Contribute|Contribute]]
