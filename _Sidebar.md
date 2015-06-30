@@ -14,6 +14,4 @@
     * Config files
         * [[XML configs|XML files]]
         * [[LCONF configs|LCONF files]]
-    * [[How to use LMS|How to use LMS]]
-        * [[Include Libs & Modules|Include Libraries & Modules]]
-        * [[Contribute|Contribute]]
+    * [[Contribute|Contribute]]
