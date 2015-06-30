@@ -8,5 +8,5 @@ for you. See the corresponding pages for more information.
 
 LMS is (in contrast to ROS and ADTF) a time-triggered framework. The framework
 is executed in cycles. Each module is executed once per cycle. The order of
-module execution in a cycle is dependant on the data channel dependencies
+module execution in a cycle is dependent on the data channel dependencies
 (write-before-read rule of thumb).
