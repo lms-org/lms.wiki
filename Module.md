@@ -8,7 +8,7 @@ The folder structure is standardized as followed:
 - **src** - folder containing \*.cpp files
   - **interface.cpp** - Interface for the framework
 - **include** - folder containing \*.h files
-- **configes** - folder containing default \*.lconf and \*.xml files
+- **configs** - folder containing default \*.lconf and \*.xml files
 - **CMakeLists.txt** - Compile commands for CMake
 - **README.md** - Module description and information in [Markdown syntax](https://help.github.com/articles/markdown-basics/)
 
@@ -68,8 +68,11 @@ The getInstance function will be called by `lms::Loader` during framework startu
   - run-method of the module
   - read from data channels, do computations and write into data channels
   - read configs
-- bool destroy()
-  - Called before the module is removed from the execution-loop
+- bool deinitialize()
+  - Called before the module is removed from the execution-loop or before
+  the framework exits.
+- void configsChanged()
+  - Called after changes to any config file has been detected
 
 ## Nesting modules (TODO)
 There can be one or more modules inside the *ModuleContainer*-folder.
