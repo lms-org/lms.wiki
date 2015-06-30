@@ -1,12 +1,13 @@
 Configs are usual `std::map<std::string, std::string>` that contain key-value
-pairs. While keys are always to considered to be strings, the value can be
+pairs. While keys are always considered to be strings, the value can be
 interpreted as int, bool, float or a list of those.
 
 Configs get loaded during framework startup and are available as data channels.
 For convenience they can be accessed with `getConfig()` inside modules.
 
-# Write configs
 Module configs can be written in XML or in LCONF files.
+
+# Write XML configs
 
 *framework.xml*
 ```xml
@@ -36,13 +37,15 @@ Module configs can be written in XML or in LCONF files.
 </framework>
 ```
 
+# Write LCONF configs
+
 *format.lconf*
 ```
 format = RGB
 gain = 0.9
 ```
 
-This config can be accessed as followed:
+# Access configs
 
 ```c++
 const lms::type::ModuleConfig* config =
@@ -64,5 +67,3 @@ std::vector<std::string> sensorList =
   sensorConfig->getArray<std::string>("sensorList");
   // == {"PROXIMITY", "GPS", "MOUSE"}
 ```
-
-# 12
