@@ -6,9 +6,9 @@ You need the following packages to be installed on your computer:
 - g++
 
 On Ubuntu/Debian you can install those packages with:
-````sh
+```sh
 sudo apt-get install build-essential make git cmake
-````
+```
 
 Recommended packages:
 - doxygen
@@ -25,11 +25,16 @@ sudo apt-get install libogre-1.9-dev libois-1.3.0 libois-dev
 
 Create a symlink to your OGRE plugin directory:
 ```sh
+# for x86_64
 sudo ln -s /usr/lib/x86_64-linux-gnu/OGRE-1.9.0/ /usr/local/lib/OGRE
+
+# for ARM
+# TODO
 ```
 
 ## IDE
-The core developers are currently using QtCreator. It qualifies as a good C++ IDE due to syntax highlighting, CMake integration and Autocompletion.
+The core developers are currently using QtCreator. It qualifies as a good C++
+IDE due to syntax highlighting, CMake integration and Autocompletion.
 
 If you like CodeBlocks more then you can use it as well.
 
@@ -44,5 +49,5 @@ For the hardcore guys: Use vim or emacs ;)
 
 ### Setup for VisualStudio
 - Create build folder inside your source folder
-- Execute cmake .. -G "Visual Studio 14 2015" or something similar there
-- Open the created *.sln file inside the build folder with Visual Studio
+- Execute `cmake .. -G "Visual Studio 14 2015"` or something similar there
+- Open the created `*.sln` file inside the build folder with Visual Studio
