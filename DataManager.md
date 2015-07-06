@@ -4,7 +4,7 @@ them.
 Modules can get the current data manager instance via `datamanager()`. It
 returns a pointer to `lms::DataManager`.
 
-# Accessing data channels
+## Accessing data channels
 For accessing data channels the following methods are available:
 
 ```c++
@@ -27,7 +27,7 @@ initialize the data channel with the default constructor if it is not yet
 initialized. All methods should be called in `initialize()` but they can be
 used in `cycle()` as well but the cycle execution order can change in this case.
 
-# Serialize data channels
+## Serialize data channels
 Serialization of data channels requires two steps:
 1. Get permissions to data channels you want to serialize without initializing
 them

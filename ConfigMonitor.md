@@ -1,7 +1,7 @@
 The config monitor is a framework feature that monitors all `*.lconf` and
 `*.xml` files and reloads all if any of them changes.
 
-# Enable the config monitor
+## Enable the config monitor
 The config monitor gets enabled with the `<configMonitor>` tag inside the
 `<execution>` node:
 
@@ -13,12 +13,12 @@ The config monitor gets enabled with the `<configMonitor>` tag inside the
 </framework>
 ```
 
-# Behavior
+## Behavior
 Since configs are `lms::ModuleConfig` objects that are stored as
 data channels in the DataManager they can be updated any time. The
 `configsChanged()` will be invoked on all modules in case of config changes.
 
-# ConfigObserver
+## ConfigObserver
 The `lms::ConfigObserver` informs modules of changes to specified keys.
 
 ```c++

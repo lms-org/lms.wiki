@@ -12,7 +12,7 @@ messaging()->send("rc_mode", "true");
 
 ## Receive messages
 
-```
+```c++
 for(const std::string &msg : messaging()->receive("rc_mode")) {
   if(msg == "true") {
     logger.debug() << "RC mode on";

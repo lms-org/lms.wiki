@@ -2,11 +2,11 @@ The ExecutionManager initializes, cycles and deinitializes modules. It cannot
 be called from within modules but instead the ExecutionManager invokes the
 `lms::Module` life-cycle methods.
 
-# Initialization
+## Initialization
 Modules get initialized in the order they are mentioned in the
 `<modulesToEnable>` tag in XML configs.
 
-# Execution Order
+## Execution Order
 Usually the ExecutionManager orders the modules by their dependency on data
 channels. The rule of thumb write-before-read applies here: Modules that write
 into data channels get executed before modules that are only reading.
@@ -34,7 +34,7 @@ Now the following execution orders are possible:
 
 The framework does not guarantee any of the orders.
 
-# Write priority
+## Write priority
 If more than one module is writing into a single data channel then the order
 of execution is not specified. If the order is important one can set via
 `<writePriority>` inside the `<module>` tag. Higher priorities get executed
@@ -56,7 +56,7 @@ because of the different priority and module 3 depends on module 1 and 2
 
 Now only one execution order is possible: 2, 1, 3.
 
-# Multithreading
+## Multithreading
 The ExecutionManager can create a thread pool during framework startup and is
 capable of scheduling the modules to the created threads. Multithreading can be
 enabled with the `<multithreading>` tag in `<execution>`.

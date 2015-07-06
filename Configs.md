@@ -7,7 +7,7 @@ For convenience they can be accessed with `getConfig()` inside modules.
 
 Module configs can be written in XML or in LCONF files.
 
-# Write XML configs
+## Write XML configs
 
 *framework.xml*
 ```xml
@@ -37,7 +37,7 @@ Module configs can be written in XML or in LCONF files.
 </framework>
 ```
 
-# Write LCONF configs
+## Write LCONF configs
 
 *format.lconf*
 ```
@@ -45,7 +45,7 @@ format = RGB
 gain = 0.9
 ```
 
-# Access configs
+## Access configs
 
 ```c++
 const lms::type::ModuleConfig* config =
