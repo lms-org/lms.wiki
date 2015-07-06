@@ -16,4 +16,4 @@
     * [[Config files|Configs]]
         * [[XML configs|XML files]]
         * [[LCONF configs|LCONF files]]
-    * [[Contribute|Contribute]]
+    * [Contributing](https://github.com/Phibedy/LMS/blob/master/CONTRIBUTING.md)
