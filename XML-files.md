@@ -15,7 +15,6 @@ _framework_conf.xml_
     <multithreading enabled="true" threads="4" />
     <clock enabled="true" unit="hz" value="100" />
     <configMonitor enabled="true" />
-    <profiling enabled="false" />
   </execution>
   <modulesToEnable logLevel="INFO">
     <module logLevel="WARN">scheduler</module>
@@ -42,8 +41,8 @@ _scheduler.xml_
     <name>scheduler</name>
     <config src="scheduler.lconf" />
     <config>
-      <bla>a</bla>
-      <moin>12345</moin>
+      <warn>true</warn>
+      <maxExecTime>1000</maxExecTime>
     </config>
   </module>
 </framework>
