@@ -1,4 +1,4 @@
-Messaging is a framework feature that allows module communicate with each
+Messaging is a framework feature that allows modules to communicate with each
 other by messages. Messages are not transferred immediately but instead are
 collected during one cycle and are then transmitted in the next cycle.
 

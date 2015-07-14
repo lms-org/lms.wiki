@@ -14,7 +14,6 @@ _framework_conf.xml_
   <execution>
     <multithreading enabled="true" threads="4" />
     <clock enabled="true" unit="hz" value="100" />
-    <configMonitor enabled="true" />
   </execution>
   <modulesToEnable logLevel="INFO">
     <module logLevel="WARN">scheduler</module>
@@ -70,12 +69,6 @@ long.
   micro seconds)
 - attribute **value**: cycle rate (conversion example: 100 hz == 10 ms == 10000
   us)
-
-### `<configMonitor>`
-
-Enable config file monitoring. If config files change during execution the
-corresponding module configs are updated.
-- attribute **enabled** - true/false to enable or disable
 
 ## `<modulesToEnable>`
 _Deprecating `<modulesToLoad>`._

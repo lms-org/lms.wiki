@@ -33,3 +33,10 @@ modules and the whole cycle and outputs the results on the logger.
 ```sh
 ./lms --profiling
 ```
+
+## Config monitor
+Monitor config files and change them as needed.
+
+```sh
+./lms --config-monitor
+```
