@@ -40,3 +40,16 @@ Monitor config files and change them as needed.
 ```sh
 ./lms --config-monitor
 ```
+
+## Multithreading
+Multithreading creates a thread pool of the given size. The framework will
+execute modules in parallel if possible.
+
+```sh
+# Start framework with main thread + 4 extra threads
+./lms --threads=4
+
+# Start framework with main thread + 'No. of cores' threads
+# This will be 4 on a quad core PC. Uses std::thread::hardware_concurrency()
+./lms --threads=auto
+```

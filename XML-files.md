@@ -50,14 +50,6 @@ _scheduler.xml_
 ## `<execution>`
 _Deprecating `<executionManager>`._
 
-### `<multithreading>`
-
-Size of the thread pool that executes the modules. Currently only the value 1 is
-valid because multi-threading is not yet implemented.
-- attribute **enabled** - true/false to enable/disable this feature
-- attribute **threads** - number of threads to be created for the thread pool,
-  e.g. 4 (put `auto` to use as many threads as your machine has CPU cores)
-
 ### `<clock>`
 
 Has the same functionality as the deprecated scheduler module: Make sure a given
