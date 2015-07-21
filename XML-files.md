@@ -9,7 +9,7 @@ used to configure different applications.
 
 _framework_conf.xml_
 
-````xml
+```xml
 <framework>
   <execution>
     <multithreading enabled="true" threads="4" />
@@ -30,11 +30,11 @@ _framework_conf.xml_
 
   <include src="scheduler.xml" />
 </framework>
-````
+```
 
 _scheduler.xml_
 
-````xml
+```xml
 <framework>
   <module>
     <name>scheduler</name>
@@ -45,7 +45,7 @@ _scheduler.xml_
     </config>
   </module>
 </framework>
-````
+```
 
 ## `<execution>`
 _Deprecating `<executionManager>`._

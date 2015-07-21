@@ -14,7 +14,7 @@ Each module provides it's own logger instance, named logger. You can use it init
 
 Use the C++ stream pattern to print all kinds of values: std::string, int, long, double, short, char, char*...
 
-````c++
+```c++
 // debug message
 logger.debug() << "Debug message";
 
@@ -33,58 +33,62 @@ logger.error() << "This is line No. " << 1 << std::endl
 // can be useful if you use standard or linux APIs instead
 // of calling the raw perror() function
 logger.perror("Read from file") << "during file read";
-````
+```
 
 ## Benchmark code blocks
 
-You can measure the time a code blocks needs for executing by using time()/timeEnd() before
-and after the block. Both methods expect a string identifier that must be equals if both calls belong together meaning they enclose a block. 
+You can measure the time a code blocks needs for executing by using
+`time()`/`timeEnd()` before and after the block.
+Both methods expect a string identifier that must be equals if both calls
+belong together meaning they enclose a block.
 
 The following code will emit a DEBUG message containing the measured time (here it will be something around 1000000 us).
 
-````c++
+```c++
 logger.time("example");
 
 // do something time intensive (like a sleep)
 sleep(1);
 
 logger.timeEnd("example");
-````
+```
 
 ## How to set logging filters via command line arguments
 
 If you don't know yet, you can get all available command line arguments via
 
-````sh
+```sh
 ./lms --help
-````
+```
 
 **Do not show any logging messages on stdout**
-````sh
+
+```sh
 ./lms --quiet
-````
+```
 
 **Log all messages to a given file**
-````sh
+
+```sh
 ./lms --log-file=out.log
-````
+```
 
 The file out.log will be created in the build folder.
 
 **Filter by a minimum logging level**
 
-````sh
+```sh
 # DEBUG messages will be ignored, INFO and above will be printed.
 ./lms --logging-min-level=INFO
 
 # If you don't set the --logging-min-level option
 # all messages will be printed.
 ./lms
-````
+```
 
 **Filter by tag prefix**
 
-````sh
+```sh
 # Only logging messages beginning with scheduler
 # in the tag will be printed.
 ./lms --logging-prefix=scheduler
@@ -93,4 +97,4 @@ The file out.log will be created in the build folder.
 # Atleast one prefix filter has to match, otherwise the
 # logging message will be ignored.
 ./lms --logging-prefix=scheduler --logging-prefix=console_wait
-````
+```

@@ -10,10 +10,12 @@ The folder structure is standardized as followed:
 - **include** - folder containing \*.h files
 - **configs** - folder containing default \*.lconf and \*.xml files
 - **CMakeLists.txt** - Compile commands for CMake
-- **README.md** - Module description and information in [Markdown syntax](https://help.github.com/articles/markdown-basics/)
+- **README.md** - Module description and information in
+  [Markdown syntax](https://help.github.com/articles/markdown-basics/)
 
 ## CMakeLists.txt
 Example:
+
 ```
 set(SOURCES
   src/interface.cpp

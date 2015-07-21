@@ -31,8 +31,8 @@ used in `cycle()` as well but the cycle execution order can change in this case.
 
 Channel mapping allows for better reusing of existing modules. Instead of
 changing the module's source code and recompiling it, channels can be renamed
-to another channel in the config files. This can be done with `<channelMapping>`
-inside the `<module>` tag:
+to another channel in the config files. This can be done with
+`<channelMapping>` inside the `<module>` tag:
 
 ```c++
 <module>

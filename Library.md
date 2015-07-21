@@ -20,7 +20,7 @@ a folder named after the library.
 
 Example:
 
-````cmake
+```
 set ( SOURCES
   src/library_code.cpp
 )
@@ -31,4 +31,4 @@ set (HEADERS
 
 include_directories(include)
 add_library(library_lib SHARED ${SOURCES} ${HEADERS})
-````
+```

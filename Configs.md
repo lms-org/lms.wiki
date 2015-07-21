@@ -10,6 +10,7 @@ Module configs can be written in XML or in LCONF files.
 ## Write XML configs
 
 *framework.xml*
+
 ```xml
 <framework>
   <module>
@@ -40,6 +41,7 @@ Module configs can be written in XML or in LCONF files.
 ## Write LCONF configs
 
 *format.lconf*
+
 ```
 format = RGB
 gain = 0.9

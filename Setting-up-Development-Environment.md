@@ -6,6 +6,7 @@ You need the following packages to be installed on your computer:
 - g++
 
 On Ubuntu/Debian you can install those packages with:
+
 ```sh
 sudo apt-get install build-essential make git cmake
 ```
@@ -17,6 +18,7 @@ Recommended packages:
 ## Requirements for OGRE
 
 [install_fw.sh](https://github.com/Phibedy/ogre_binding/blob/master/install_fw.sh)
+
 ```sh
 sudo add-apt-repository ppa:ogre-team/ogre
 sudo apt-get update
@@ -24,6 +26,7 @@ sudo apt-get install libogre-1.9-dev libois-1.3.0 libois-dev
 ```
 
 Create a symlink to your OGRE plugin directory:
+
 ```sh
 # for x86_64
 sudo ln -s /usr/lib/x86_64-linux-gnu/OGRE-1.9.0/ /usr/local/lib/OGRE
