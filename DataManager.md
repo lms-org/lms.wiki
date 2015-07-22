@@ -1,5 +1,5 @@
-The DataManager manages data channel initialization and modules trying to access
-them.
+The DataManager manages data channel initialization and modules trying to
+access them.
 
 Modules can get the current data manager instance via `datamanager()`. It
 returns a pointer to `lms::DataManager`.
@@ -25,7 +25,8 @@ member attributes are in read-only mode. Exclusive write is similar to write
 but then no other writers or exclusive writers are allowed. All methods
 initialize the data channel with the default constructor if it is not yet
 initialized. All methods should be called in `initialize()` but they can be
-used in `cycle()` as well but the cycle execution order can change in this case.
+used in `cycle()` as well but the cycle execution order can change in this
+case.
 
 ## Channel mapping
 
@@ -62,8 +63,8 @@ void getWriteAccess(Module* module, const std::string &name);
 void getExclusiveWriteAccess(Module* module, const std::string &name);
 ```
 
-All those methods are similar to the `read/writeChannel` methods but they do not
-initialize the data channels and they do not return a pointer to the data
+All those methods are similar to the `read/writeChannel` methods but they do
+not initialize the data channels and they do not return a pointer to the data
 channel object.
 
 The serialization itself is done with another pair of methods:

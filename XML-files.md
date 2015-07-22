@@ -12,7 +12,6 @@ _framework_conf.xml_
 ```xml
 <framework>
   <execution>
-    <multithreading enabled="true" threads="4" />
     <clock enabled="true" unit="hz" value="100" />
   </execution>
   <modulesToEnable logLevel="INFO">
@@ -48,31 +47,38 @@ _scheduler.xml_
 ```
 
 ## `<execution>`
-_Deprecating `<executionManager>`._
 
 ### `<clock>`
 
-Has the same functionality as the deprecated scheduler module: Make sure a given
-cycle-rate is followed by sleeping the remaining time or warn if a cycle was too
-long.
-- attribute **enabled**: true/false, Only if enabled the clock has any effect on
-  the execution
-- attribute **unit**: hz/ms/us, Unit of the cycle rate (hertz, milli seconds,
-  micro seconds)
-- attribute **value**: cycle rate (conversion example: 100 hz == 10 ms == 10000
-  us)
+Has the same functionality as the deprecated scheduler module: Make sure a
+given cycle-rate is followed by sleeping the remaining time or warn if a cycle
+was too long.
+
+| Attribute | Value                       | Description              |
+| :-------- | :-------------------------- | :------------------------|
+| enabled   | boolean, required           | enable/disable the clock |
+| unit      | enum (hz, ms, us), required | cycle rate's unit        |
+| value     | positive integer, required  | cycle rate's value       |
+
+**Available units**
+- *hz* - hertz, 1/s
+- *ms* - milliseconds, 1/1,000 s
+- *us* - microseconds, 1/1,000,000 s
+
+Conversion example: 100 hz == 10 ms == 10000 us
+
+**Note**: The given value will be converted to full microseconds.
 
 ## `<modulesToEnable>`
-_Deprecating `<modulesToLoad>`._
 
 All modules that should be loaded and executed.
-- attribute **logLevel**: default log level for all modules (See attribute
-  logLevel of `<module>`)
+- optional attribute **logLevel**: default log level for all modules (See
+  attribute logLevel of `<module>`)
 
 ### `<module>`
-- attribute **logLevel**: minimum log level for the module (defaults to
+- optional attribute **logLevel**: minimum log level for the module (defaults to
   attribute logLevel of `<modulesToEnable>`)
-- *content*: module name (See `loadConfig.xml`)
+- *content*: module name
 
 ## `<module>`
 For each module that should be available there must be a module node.
@@ -113,33 +119,42 @@ For each module that should be available there must be a module node.
 
 If a module requests access to a datachannel then the request can be redirected
 to another channel with this tag.
-- attribute **from**: Requested datachannel
-- attribute **to**: Redirect to this datachannel
+
+| Attribute | Value            | Description                   |
+| :-------- | :--------------- | :---------------------------- |
+| from      | string, required | requested data channel        |
+| to        | string, required | redirect to this data channel |
 
 ### `<config>`
-- optional attribute **name**: Name of the config, defaults to "default"
-- optional attribute **src**: Path relative to the current file. The given file
-  will be read as a LCONF file. If the src attribute is given then the node's
-  content is ignored.
-- optional attribute **user**: The config is only parsed for the specified
-  system users. A comma-separated list of usernames can be given.
-- *content*: Nodes containing config parameter.
+
+| Attribute | Value                 | Description                               |
+| :-------- | :-------------------- | :---------------------------------------- |
+| name      | string, optional      | config's name, defaults to `default`      |
+| src       | string, optional      | path to config file to load               |
+| user      | string list, optional | only load if current user is in this list |
+| *content* | mixed, optional       | XML module config, nestable tags          |
+
+**Note**: The given `src` path is relatve to the current file. The given file
+will be read as an LCONF file. If the `src` attribute is given, the tag's
+content must be empty. The `user` attribute should be comma separated list
+of system usernames. If the tag's content is non empty the `src` attribute
+must not be set.
 
 ## `<include>`
-- attribute **src**: Path relative to the current file. The given file will be
-  read as a unified XML config file.
+- required attribute **src**: Path relative to the current file. The given file
+  will be read as a unified XML config file.
 
 ## `<if>`
 The *if*-tags get preprocessed before any other XML parsing. The content is
-conditionally included or execluded to the XML content depending on the flags
-given on startup.
-- attribute **set**: a single flag. The flag must be set to evaluate the
-  condition to true.
-- attribute **notSet**: a single flag. The flag must not be set to evaluate the
-  condition to true.
-- attribute **anyOf**: comma-separated list of flags. One of the flags must be
-  set to evaluate the condition to true.
-- attribute **allOf**: comma-separated list of flags. All of the flags must be
-  set to evaluate the condition to true.
-- attribute **nothingOf**: comma-separated list of flags. None of the flags must
-  be set to evaluate the condition to true.
+conditionally included or excluded to the XML content depending on the flags
+given on startup (See the `--flags` command line argument).
+
+| Attribute | Value                 | Description                                |
+| :-------- | :-------------------- | :----------------------------------------- |
+| set       | string, optional      | flag must be set                           |
+| notSet    | string, optional      | flag must not be set                       |
+| anyOf     | string list, optional | one of the flags must be set, logical OR   |
+| allOf     | string list, optional | all of the flags must be set, logical AND  |
+| nothingOf | string list, optional | none of the flags must be set, logical NOR |
+
+**NOTE**: Only one of the conditional attributes is allowed on one `if` tag.

@@ -14,7 +14,8 @@ Example:
 ./lms --flags=norender,fun
 ```
 
-Now the flags *norender* and *fun* are set. In XML you can check them like this:
+Now the flags *norender* and *fun* are set. In XML you can check them like
+this:
 
 ```xml
 <if set="fun">

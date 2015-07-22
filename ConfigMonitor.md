@@ -2,15 +2,11 @@ The config monitor is a framework feature that monitors all `*.lconf` and
 `*.xml` files and reloads all if any of them changes.
 
 ## Enable the config monitor
-The config monitor gets enabled with the `<configMonitor>` tag inside the
-`<execution>` node:
+The config monitor gets enabled with the `--config-monitor` command line
+argument.
 
-```xml
-<framework>
-  <execution>
-    <configMonitor enabled="true" />
-  </execution>
-</framework>
+```sh
+./lms --config-monitor
 ```
 
 ## Behavior

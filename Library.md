@@ -1,4 +1,5 @@
-In a nutshell it's code that serves functions. Libraries are used by [[Modules|Module]]
+In a nutshell it's code that serves functions. Libraries are used by
+[[Modules|Module]].
 
 In config repos they are contained in *external/libraries*. Each library is
 contained in its own git repository.
