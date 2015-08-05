@@ -12,15 +12,22 @@ sudo apt-get install build-essential make git cmake
 ```
 
 Recommended packages:
-- doxygen
-- qtcreator
+- doxygen - generate HTML source code documentation
+- qtcreator - your IDE
+
+```sh
+sudo apt-get install qtcreator
+sudo apt-get install doxygen
+```
 
 ## Requirements for OGRE
 
 [install_fw.sh](https://github.com/Phibedy/ogre_binding/blob/master/install_fw.sh)
 
 ```sh
+# try to ínstall libogre-1.9-dev before you add the PPA
 sudo add-apt-repository ppa:ogre-team/ogre
+
 sudo apt-get update
 sudo apt-get install libogre-1.9-dev libois-1.3.0 libois-dev
 ```
