@@ -11,7 +11,7 @@ Flags allow conditional includes of XML fragments. The flags are checked in
 
 Example:
 ```sh
-./lms --flags=norender,fun
+./lms --flags norender,fun
 ```
 
 Now the flags *norender* and *fun* are set. In XML you can check them like
@@ -48,9 +48,9 @@ execute modules in parallel if possible.
 
 ```sh
 # Start framework with main thread + 4 extra threads
-./lms --threads=4
+./lms --threads 4
 
 # Start framework with main thread + 'No. of cores' threads
 # This will be 4 on a quad core PC. Uses std::thread::hardware_concurrency()
-./lms --threads=auto
+./lms --threads auto
 ```

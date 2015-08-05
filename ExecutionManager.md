@@ -59,7 +59,7 @@ Now only one execution order is possible: 2, 1, 3.
 ## Multithreading
 The ExecutionManager can create a thread pool during framework startup and is
 capable of scheduling the modules to the created threads. Multithreading can be
-enabled with the `--threads=<POOL_SIZE>` command line argument. Specify a
+enabled with the `--threads <POOL_SIZE>` command line argument. Specify a
 positive integer as the number of threads to create or `auto` to automatically
 choose the best thread pool size depending on systems CPU.
 

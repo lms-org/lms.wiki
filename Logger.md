@@ -80,7 +80,7 @@ If you don't know yet, you can get all available command line arguments via
 **Log all messages to a given file**
 
 ```sh
-./lms --log-file=out.log
+./lms --log-file out.log
 ```
 
 The file out.log will be created in the build folder.
@@ -89,7 +89,7 @@ The file out.log will be created in the build folder.
 
 ```sh
 # DEBUG messages will be ignored, INFO and above will be printed.
-./lms --logging-min-level=INFO
+./lms --logging-min-level INFO
 
 # If you don't set the --logging-min-level option
 # all messages will be printed.
@@ -101,10 +101,10 @@ The file out.log will be created in the build folder.
 ```sh
 # Only logging messages beginning with scheduler
 # in the tag will be printed.
-./lms --logging-prefix=scheduler
+./lms --logging-prefix scheduler
 
 # You can have more than one prefix filter.
 # Atleast one prefix filter has to match, otherwise the
 # logging message will be ignored.
-./lms --logging-prefix=scheduler --logging-prefix=console_wait
+./lms --logging-prefix scheduler --logging-prefix console_wait
 ```
