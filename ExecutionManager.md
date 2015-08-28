@@ -17,15 +17,12 @@ into data channels get executed before modules that are only reading.
 - Module 3: reads from channel A and B
 - Module 4: writes to channel B
 
+![Dependency graph with channels](https://raw.githubusercontent.com/wiki/Phibedy/LMS/images/ExecutionManager_1.png)
+
 Module 2 is dependent on module 1. Module 3 is dependent on module 1 and 4.
 This leads to following dependency graph:
 
-```
-1 --> 2
-  \
-   \
-4 --> 3
-```
+![Dependency graph](https://raw.githubusercontent.com/wiki/Phibedy/LMS/images/ExecutionManager_2.png)
 
 Now the following execution orders are possible:
 - 1, 2, 4, 3
