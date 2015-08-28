@@ -76,6 +76,8 @@ The getInstance function will be called by `lms::Loader` during framework startu
 - void configsChanged()
   - Called after changes to any config file has been detected
 
+![Life cycle](https://raw.githubusercontent.com/wiki/Phibedy/LMS/images/Module_1.png)
+
 ## Nesting modules (TODO)
 There can be one or more modules inside the *ModuleContainer*-folder.
 For example you can have:
