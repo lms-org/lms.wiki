@@ -42,14 +42,14 @@ earlier than lower priorities.
 - Module 2 (priority 5): writes to channel A
 - Module 3: reads from channel A
 
+![Dependency graph with channels](https://raw.githubusercontent.com/wiki/Phibedy/LMS/images/ExecutionManager_3.png)
+
 Because module 1 and 2 write to the same channel their priority is concerned
 during computation of the execution order. Module 1 is dependent on module 2
 because of the different priority and module 3 depends on module 1 and 2
 (write-before-read). This leads to this priority graph:
 
-```
-2 --> 1 --> 3
-```
+![Dependency graph](https://raw.githubusercontent.com/wiki/Phibedy/LMS/images/ExecutionManager_4.png)
 
 Now only one execution order is possible: 2, 1, 3.
 
@@ -62,12 +62,7 @@ choose the best thread pool size depending on systems CPU.
 
 Example 1 can be executed multithreaded.
 
-```
-1 --> 2
-  \
-   \
-4 --> 3
-```
+![Dependency graph](https://raw.githubusercontent.com/wiki/Phibedy/LMS/images/ExecutionManager_2.png)
 
 Module 1 and 4 can be executed in parallel. If module 1 gets executed faster
 than module 4 then module 2 can be executed immediately. Module 3 can be
