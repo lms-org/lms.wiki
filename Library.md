@@ -32,4 +32,5 @@ set (HEADERS
 
 include_directories(include)
 add_library(library_lib SHARED ${SOURCES} ${HEADERS})
+target_link_libraries(library_lib PRIVATE lmscore)
 ```

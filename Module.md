@@ -28,7 +28,7 @@ set(HEADERS
 
 include_directories(include)
 add_library(my_module MODULE ${SOURCES} ${HEADERS})
-target_link_libraries(my_module PRIVATE lms imaging)
+target_link_libraries(my_module PRIVATE lmscore imaging)
 ```
 
 The module should be linked with all libraries it's depending on and lms.
