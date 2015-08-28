@@ -14,7 +14,10 @@ Example:
 # This is a comment
 width = 300
 height = 400
+flag = true
 
-ids = 1, 2, 3, 4,\
+shortStringArray = BEN, CHARLES, DAVID
+
+longIdList = 1, 2, 3, 4,\
 5, 6, 7, 8
 ```
