@@ -87,14 +87,18 @@ The file out.log will be created in the build folder.
 
 **Filter by a minimum logging level**
 
+The logging filter will be installed after framework initialization.
+
 ```sh
 # DEBUG messages will be ignored, INFO and above will be printed.
-./lms --logging-min-level INFO
+./lms --logging-threshold INFO
 
 # If you don't set the --logging-min-level option
 # all messages will be printed.
 ./lms
 ```
+
+Allowed logging levels: `ALL`, `DEBUG`, `INFO`, `WARN`, `ERROR`, `OFF`.
 
 **Filter by tag prefix**
 

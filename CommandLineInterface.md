@@ -5,6 +5,15 @@ Get an overview over all command line interface options with
 ./lms --help
 ```
 
+## Load XML config
+Load the specified xml file (without `.xml` suffix) as the main configuration
+file. Defaults to `framework_conf`
+
+```sh
+# Load the config file at {CONFIGS}/camera.xml
+./lms -c camera
+```
+
 ## Flags
 Flags allow conditional includes of XML fragments. The flags are checked in
 `<if>` tags.
@@ -26,6 +35,24 @@ this:
   <module>image_renderer</module>
 </if>
 ```
+
+## Overwrite user
+Module `<config>` tags have an optional attribute `user` that specify a list
+of users. Only if the current user is member of this list, the config is loaded.
+The current user can be overwritten with the `--user` command line option.
+
+```sh
+./lms --user root
+```
+
+## Run level
+The framework runs in different states during initialization and execution:
+- `CONFIG` - Load and parse config files.
+- `ENABLE` - Enable (initialize) configured modules.
+- `CYCLE` - Infinite module cycling.
+
+The `--run-level` command line option specifies *until* which state the
+framework shall be run before it exits. Defaults to `CYCLE`.
 
 ## Profiling
 Profiling is a framework feature that measures the execution time of all
