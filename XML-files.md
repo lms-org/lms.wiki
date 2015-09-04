@@ -141,10 +141,15 @@ of system usernames. If the tag's content is non empty the `src` attribute
 must not be set.
 
 ## `<logging>`
+Use an instance of `lms::logging::ThresholdFilter` for all logging messages.
 - required attribute **logLevel**: Default threshold level for all logging
   messages.
 
-### `filter`
+### `<filter>`
+For each logging message, it's tag is matched against each `tagPrefix`. If a
+match is found, the given `logLevel` is compared to the logging level of the
+log message.
+
 | Attribute | Value            | Description                              |
 | :-------- | :--------------- | :--------------------------------------- |
 | tagPrefix | string, required | check if the tag starts with this prefix |
