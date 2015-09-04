@@ -99,16 +99,3 @@ The logging filter will be installed after framework initialization.
 ```
 
 Allowed logging levels: `ALL`, `DEBUG`, `INFO`, `WARN`, `ERROR`, `OFF`.
-
-**Filter by tag prefix**
-
-```sh
-# Only logging messages beginning with scheduler
-# in the tag will be printed.
-./lms --logging-prefix scheduler
-
-# You can have more than one prefix filter.
-# Atleast one prefix filter has to match, otherwise the
-# logging message will be ignored.
-./lms --logging-prefix scheduler --logging-prefix console_wait
-```

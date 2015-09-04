@@ -140,6 +140,16 @@ content must be empty. The `user` attribute should be comma separated list
 of system usernames. If the tag's content is non empty the `src` attribute
 must not be set.
 
+## `<logging>`
+- required attribute **logLevel**: Default threshold level for all logging
+  messages.
+
+### `filter`
+| Attribute | Value            | Description                              |
+| :-------- | :--------------- | :--------------------------------------- |
+| tagPrefix | string, required | check if the tag starts with this prefix |
+| logLevel  | string, required | log level to use                         |
+
 ## `<include>`
 - required attribute **src**: Path relative to the current file. The given file
   will be read as a unified XML config file.
