@@ -31,10 +31,10 @@ Now the following execution orders are possible:
 
 The framework does not guarantee any of the orders.
 
-## Write priority
+## Priority
 If more than one module is writing into a single data channel then the order
-of execution is not specified. If the order is important one can set via
-`<writePriority>` inside the `<module>` tag. Higher priorities get executed
+of execution is not specified. If the order is important one can set it via
+`priority` inside the `<channelMapping>` tag. Higher priorities get executed
 earlier than lower priorities.
 
 **Example 2:**
