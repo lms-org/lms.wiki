@@ -81,3 +81,20 @@ execute modules in parallel if possible.
 # This will be 4 on a quad core PC. Uses std::thread::hardware_concurrency()
 ./lms --threads auto
 ```
+
+## Export dependency graph and cycle list
+The Datamanager's dependency graph and the Executionmanager's cycle list can be
+exported as a graphviz dot file. Use the dot command line programm to convert
+these into PNG or SVG.
+
+```sh
+./lms --dot-file output
+dot -Tpng output.dot > output.png
+xdg-open output.png
+```
+
+Install the graphviz package for your system:
+
+```sh
+sudo apt-get install graphviz
+```
