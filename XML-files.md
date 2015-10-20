@@ -22,8 +22,7 @@ _framework_conf.xml_
   <module>
     <name>my_camera</name>
     <realName>image_importer</realName>
-    <writePriority>10</writePriority>
-    <channelMapping from="IMAGE" to="RAW_CAMERA_IMAGE" />
+    <channelMapping from="IMAGE" to="RAW_CAMERA_IMAGE" priority="10" />
     <config src="my_camera.lconf" />
   </module>
 
@@ -104,11 +103,6 @@ For each module that should be available there must be a module node.
   defaults to `<name>`. On linux this will look for the shared library at
   `${BUILD}/external/modules/${libpath}/lib${libname}.so`.
 
-### `<writePriority>`
-- *content*: Integer, defaults to 0. This priority is used when two modules have
-  write access to a data channel. The module with the higher priority will be
-  executed earlier in the cycle.
-
 ### `<executionType>`
 - *content*: enum `ONLY_MAIN_THREAD`, `NEVER_MAIN_THREAD`. The module will be
   executed only on the main thread or only on threads in the thread pool. This
@@ -120,10 +114,14 @@ For each module that should be available there must be a module node.
 If a module requests access to a datachannel then the request can be redirected
 to another channel with this tag.
 
-| Attribute | Value            | Description                   |
-| :-------- | :--------------- | :---------------------------- |
-| from      | string, required | requested data channel        |
-| to        | string, required | redirect to this data channel |
+| Attribute | Value             | Description                   |
+| :-------- | :---------------- | :---------------------------- |
+| from      | string, required  | requested data channel        |
+| to        | string, required  | redirect to this data channel |
+| priority  | integer, optional | priority for the channel      |
+
+- **priority** defaults to 0. Modules with higher priorities will be executed
+  earlier in the cycle to access the data channel.
 
 ### `<config>`
 
