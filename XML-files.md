@@ -68,6 +68,12 @@ Conversion example: 100 hz == 10 ms == 10000 us
 
 **Note**: The given value will be converted to full microseconds.
 
+### `<executionType>`
+- *content*: enum `ONLY_MAIN_THREAD`, `NEVER_MAIN_THREAD`. The runtime will be
+  executed only on the main thread or in a thread. This is useful for runtimes
+  using OGRE that should be executed only on main thread. Defaults to
+  `NEVER_MAIN_THREAD`.
+
 ## `<modulesToEnable>`
 
 All modules that should be loaded and executed.
@@ -156,6 +162,11 @@ log message.
 ## `<include>`
 - required attribute **src**: Path relative to the current file. The given file
   will be read as a unified XML config file.
+
+## `<runtime>`
+- required attribute **name**: Name of the runtime that will be created
+- required attribute **src**: Path to another XML file that will be parsed
+  for the newly created runtime
 
 ## `<if>`
 The *if*-tags get preprocessed before any other XML parsing. The content is

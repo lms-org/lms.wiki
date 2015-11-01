@@ -56,10 +56,10 @@ framework shall be run before it exits. Defaults to `CYCLE`.
 
 ## Profiling
 Profiling is a framework feature that measures the execution time of all
-modules and the whole cycle and outputs the results on the logger.
+modules and the whole cycle and outputs the results in a file.
 
 ```sh
-./lms --profiling
+./lms --profiling path/to/file.csv
 ```
 
 ## Config monitor
