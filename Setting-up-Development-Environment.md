@@ -26,7 +26,7 @@ sudo apt-get install doxygen
 
 ```sh
 # try to ínstall libogre-1.9-dev before you add the PPA
-sudo add-apt-repository ppa:ogre-team/ogre
+# sudo add-apt-repository ppa:ogre-team/ogre
 
 sudo apt-get update
 sudo apt-get install libogre-1.9-dev libois-1.3.0 libois-dev

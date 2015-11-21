@@ -2,8 +2,9 @@ Configs are usual `std::map<std::string, std::string>` that contain key-value
 pairs. While keys are always considered to be strings, the value can be
 interpreted as int, bool, float or a list of those.
 
-Configs get loaded during framework startup and are available as data channels.
-For convenience they can be accessed with `getConfig()` inside modules.
+Configs get loaded during framework startup and get updated whenever their
+corresponding files changes. They can be accessed with `config()` inside
+modules.
 
 Module configs can be written in XML or in LCONF files.
 
@@ -50,22 +51,18 @@ gain = 0.9
 ## Access configs
 
 ```c++
-const lms::type::ModuleConfig* config =
-  getConfig(); // returns 'default' config
 int width =
-  config->get<int>("width"); // == 300
+  config().get<int>("width"); // == 300
 bool isFloat =
-  config->get<bool>("isFloat"); // == true
+  config().get<bool>("isFloat"); // == true
 float pixelX =
-  config->get<float>("pixel.x"); // == 100
+  config().get<float>("pixel.x"); // == 100
 float pixelY =
-  config->get<float>("pixel.y", 20); // == 20 (default value)
+  config().get<float>("pixel.y", 20); // == 20 (default value)
 std::string format =
-  config->get<std::string>("format"); // == "RGB"
+  config().get<std::string>("format"); // == "RGB"
 
-const lms::type::ModuleConfig* sensorConfig =
-  getConfig("sensor"); // returns 'sensor' config
 std::vector<std::string> sensorList =
-  sensorConfig->getArray<std::string>("sensorList");
+  config("sensor").getArray<std::string>("sensorList");
   // == {"PROXIMITY", "GPS", "MOUSE"}
 ```

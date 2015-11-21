@@ -42,21 +42,10 @@ Example code:
 
 ```c++
 #include <your_module.h>
+#include <lms/module.h>
 
-// prevent C++ name mangling
-extern "C" {
-
-/**
- * @brief Interface to module
- *
- * @return pointer to a newly created module instance
- */
-void* getInstance () {
-  // create a new instance of your module's main class.
-  return new YourModule();
-}
-
-}
+// Assuming your module class is named YourClass
+LMS_MODULE_INTERFACE(YourModule)
 ```
 
 The getInstance function will be called by `lms::Loader` during framework startup.

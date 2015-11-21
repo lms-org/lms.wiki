@@ -94,20 +94,8 @@ For each module that should be available there must be a module node.
 ### `<realName>`
 - *content*: Real name of the module (If you instantiate modules multiple times
   you should use this tag to inform the framework where to look for the shared
-  library.) On linux this will look for the shared library at
-  `${BUILD}/external/modules/${realName}/lib${realName}.so`.
-
-### `<libname>`
-- *content*: Name of the shared library with platform dependent suffix and
-  prefix. Together with `<libpath>` this tag is a more flexible alternative for
-  `<realName>`. If `<realName>` is specified then `<libpath>` and `<libname>`
-  will be ignored. If `<libname>` is ommitted then it defaults to `<name>`.
-
-### `<libpath>`
-- *content*: Path relative to `${BUILD}/external/modules/`. Don't include the
-  file name, that's what `<libname>` is for. If `<libpath>` is omitted then it
-  defaults to `<name>`. On linux this will look for the shared library at
-  `${BUILD}/external/modules/${libpath}/lib${libname}.so`.
+  library.) On linux this will look for a shared library called
+  `lib${realName}.so`.
 
 ### `<executionType>`
 - *content*: enum `ONLY_MAIN_THREAD`, `NEVER_MAIN_THREAD`. The module will be

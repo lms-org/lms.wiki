@@ -9,24 +9,25 @@ For accessing data channels the following methods are available:
 
 ```c++
 template<typename T>
-const T* readChannel(Module* module, const std::string &name);
+ReadDataChannel<T> readChannel(Module* module, const std::string &name);
 
 template<typename T>
-T* writeChannel(Module* module, const std::string &name);
-
-template<typename T>
-T* exclusiveWriteChannel(Module* module, const std::string &name);
+WriteDataChannel<T> writeChannel(Module* module, const std::string &name);
 ```
 
-All access methods return a pointer to the type that was given via the template
-parameter `T`. The `readChannel` method returns a pointer to a const object,
-therefore only const methods can be invoked on the data channel object and
-member attributes are in read-only mode. Exclusive write is similar to write
-but then no other writers or exclusive writers are allowed. All methods
-initialize the data channel with the default constructor if it is not yet
-initialized. All methods should be called in `initialize()` but they can be
-used in `cycle()` as well but the cycle execution order can change in this
-case.
+- Both access methods return a data channel wrapper type with overloaded
+  `operator *` and `operator ->` for easy transitioning from the old system
+  when usual `T*` were returned.
+- `ReadDataChannel` allows only const methods and read-only access on all
+  attributes.
+- The requested type can be a supertype of the actual object lying in inside
+  the data channel. The internal object will be casted accordingly.
+- Data channel classes should have a default constructor and should be
+  non-abstract if they are not used as a supertype.
+- If the data channel's type is not known at compile-time,`lms::Any` can
+  be used for the template parameter `T`.
+- The access methods are usually called in `initialize()` but can be used in
+  `cycle()` as well.
 
 ## Channel mapping
 
@@ -49,36 +50,22 @@ as-is and the module cannot find out if a request was redirected.
 ## Serialize data channels
 Serialization of data channels requires two steps:
 
-1. Get permissions to data channels you want to serialize without initializing
-them.
-2. Serialize or deserialize them to byte streams.
-
-Getting permissions to data channels is done with one the following methods:
+1. Access channel with type `lms::Any`.
+2. Serialize or deserialize the channel in to a stream.
 
 ```c++
-void getReadAccess(Module* module, const std::string &name);
+// Serialization
+ReadDataChannel<lms::Any> ch = datamanager()
+  ->readChannel<lms::Any>(this, "CHANNEL");
 
-void getWriteAccess(Module* module, const std::string &name);
+ch.serialize(outFile);
 
-void getExclusiveWriteAccess(Module* module, const std::string &name);
+// Deserialization
+WriteDataChannel<lms::Any> ch = datamanager()
+  ->writeChannel<lms::Any>(this, "CHANNEL");
+
+ch.deserialize(inFile);
 ```
 
-All those methods are similar to the `read/writeChannel` methods but they do
-not initialize the data channels and they do not return a pointer to the data
-channel object.
-
-The serialization itself is done with another pair of methods:
-
-```c++
-bool serializeChannel(Module* module, const std::string &name,
-  std::ostream &os);
-
-bool deserializeChannel(Module* module, const std::string &name,
-  std::istream &is);
-```
-
-For `serializeChannel()` the module needs read or write access to the data
-channel it wants to serialize. The `deserializeChannel()` method requires write
-access. The data channel will be serialized into or deserialized from the given
-stream. Only data channels implementing the `lms::Serializable` interface can
-be serialized.
+- Only data channels implementing the `lms::Serializable` interface can be
+  serialized.
