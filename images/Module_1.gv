@@ -1,0 +1,12 @@
+digraph Module_1 {
+  rankdir=LR;
+  start [label="", shape=none, width=0, height=0, margin=0];
+  initialize [shape=circle, fixedsize=true, width=1];
+  cycle [shape=circle, fixedsize=true, width=1];
+  deinitialize [shape=doublecircle, fixedsize=true, width=1];
+  configsChanged [shape=circle, fixedsize=true, width=1.3];
+  start -> initialize -> cycle -> deinitialize;
+  cycle -> cycle;
+  cycle -> configsChanged -> cycle;
+  configsChanged -> deinitialize;
+}

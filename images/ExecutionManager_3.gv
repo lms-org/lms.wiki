@@ -1,0 +1,12 @@
+digraph ExecutionManager_3 {
+  rankdir=LR;
+  Module_1 [label="Module 1"];
+  Module_2 [label="Module 2"];
+  Module_3 [label="Module 3"];
+  Channel_A [label="Channel A", shape=box];
+  Module_1 -> Channel_A [label="0"];
+  Channel_A -> Module_3;
+  Module_2 -> Channel_A [label="5"];
+  Module_2 -> Module_1 [style=dashed];
+  {rank=same; Module_1 Module_2}
+}
