@@ -66,7 +66,7 @@ Example 1 can be executed multithreaded.
 
 Module 1 and 4 can be executed in parallel. If module 1 gets executed faster
 than module 4 then module 2 can be executed immediately. Module 3 can be
-executed only after module 1 and 2 got executed.
+executed only after module 1 and 4 got executed.
 
 Even in multithreading mode the main thread is capable of executing modules but
 usually the main thread is only waiting for the threads in the pool to finish
