@@ -132,6 +132,21 @@ content must be empty. The `user` attribute should be comma separated list
 of system usernames. If the tag's content is non empty the `src` attribute
 must not be set.
 
+## `<service>`
+A referenced in XML will be installed in the framework during startup.
+
+### `<name>`
+- *content*: Name of the service
+
+### `<realName>`
+- *content*: Real name of the service (If you instantiate services multiple times
+  you should use this tag to inform the framework where to look for the shared
+  library.) On linux this will look for a shared library called
+  `lib${realName}.so`.
+
+### `<config>`
+See `<module>/<config>`.
+
 ## `<logging>`
 Use an instance of `lms::logging::ThresholdFilter` for all logging messages.
 - required attribute **logLevel**: Default threshold level for all logging

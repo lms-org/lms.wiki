@@ -62,13 +62,6 @@ modules and the whole cycle and outputs the results in a file.
 ./lms --profiling path/to/file.csv
 ```
 
-## Config monitor
-Monitor config files and change them as needed.
-
-```sh
-./lms --config-monitor
-```
-
 ## Multithreading
 Multithreading creates a thread pool of the given size. The framework will
 execute modules in parallel if possible.

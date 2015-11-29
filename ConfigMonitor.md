@@ -2,12 +2,7 @@ The config monitor is a framework feature that monitors all `*.lconf` and
 `*.xml` files and reloads all if any of them changes.
 
 ## Enable the config monitor
-The config monitor gets enabled with the `--config-monitor` command line
-argument.
-
-```sh
-./lms --config-monitor
-```
+The config monitor is enabled by default.
 
 ## Behavior
 Since configs are `lms::ModuleConfig` objects that are stored as

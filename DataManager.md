@@ -9,10 +9,10 @@ For accessing data channels the following methods are available:
 
 ```c++
 template<typename T>
-ReadDataChannel<T> readChannel(Module* module, const std::string &name);
+ReadDataChannel<T> readChannel(const std::string &name);
 
 template<typename T>
-WriteDataChannel<T> writeChannel(Module* module, const std::string &name);
+WriteDataChannel<T> writeChannel(const std::string &name);
 ```
 
 - Both access methods return a data channel wrapper type with overloaded
@@ -55,14 +55,12 @@ Serialization of data channels requires two steps:
 
 ```c++
 // Serialization
-ReadDataChannel<lms::Any> ch = datamanager()
-  ->readChannel<lms::Any>(this, "CHANNEL");
+ReadDataChannel<lms::Any> ch = readChannel<lms::Any>("CHANNEL");
 
 ch.serialize(outFile);
 
 // Deserialization
-WriteDataChannel<lms::Any> ch = datamanager()
-  ->writeChannel<lms::Any>(this, "CHANNEL");
+WriteDataChannel<lms::Any> ch = writeChannel<lms::Any>("CHANNEL");
 
 ch.deserialize(inFile);
 ```
