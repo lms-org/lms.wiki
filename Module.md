@@ -6,8 +6,10 @@ be in it's own git repository.
 
 The folder structure is standardized as followed:
 - **src** - folder containing \*.cpp files
+  - **my_module.cpp** - Module implementation
   - **interface.cpp** - Interface for the framework
 - **include** - folder containing \*.h files
+  - **my_module.h** - Module declaration
 - **configs** - folder containing default \*.lconf and \*.xml files
 - **CMakeLists.txt** - Compile commands for CMake
 - **README.md** - Module description and information in
@@ -32,6 +34,43 @@ target_link_libraries(my_module PRIVATE lmscore imaging)
 ```
 
 The module should be linked with all libraries it's depending on and lms.
+
+## my_module.h
+```c++
+#ifndef MY_MODULE_H
+#define MY_MODULE_H
+#include <lms/module.h>
+
+/**
+ * @brief LMS module
+ **/
+class MyModule : public lms::Module {
+public:
+    bool initialize() override;
+    bool deinitialize() override;
+    bool cycle() override;
+};
+#endif // MY_MODULE_H
+```
+
+## my_module.cpp
+
+```c++
+#include "my_module.h"
+bool MyModule::initialize() {
+    // open file descriptors, allocate dynamic memory
+    // open data channels
+    return true;
+}
+bool MyModule::deinitialize() {
+    // close file descriptors and delete dynamic memory
+    return true;
+}
+bool MyModule::cycle() {
+    // do computations
+    return true;
+}
+```
 
 ## interface.cpp
 
