@@ -1,8 +1,8 @@
 The DataManager manages data channel initialization and modules trying to
 access them.
 
-Modules can get the current data manager instance via `datamanager()`. It
-returns a pointer to `lms::DataManager`.
+Modules don't access the DataManager directly, instead call the
+corresponding methods defined in `lms::Module`.
 
 ## Accessing data channels
 For accessing data channels the following methods are available:
