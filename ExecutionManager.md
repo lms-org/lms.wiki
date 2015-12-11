@@ -70,7 +70,5 @@ executed only after module 1 and 4 got executed.
 
 Even in multithreading mode the main thread is capable of executing modules but
 usually the main thread is only waiting for the threads in the pool to finish
-execution. This behavior can be overwritten with `<executionType>` in
-`<module>`. The value `NEVER_MAIN_THREAD` on a module leads to executing it
-always on the thread pool (default). The value `ONLY_MAIN_THREAD` is the
-opposite: The module is always executed by the main thread.
+execution. This behavior can be overwritten with `<mainThread />` in
+`<module>`. The module will be always executed on the main thread.
