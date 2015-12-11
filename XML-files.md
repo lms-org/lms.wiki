@@ -68,11 +68,16 @@ Conversion example: 100 hz == 10 ms == 10000 us
 
 **Note**: The given value will be converted to full microseconds.
 
-### `<executionType>`
-- *content*: enum `ONLY_MAIN_THREAD`, `NEVER_MAIN_THREAD`. The runtime will be
-  executed only on the main thread or in a thread. This is useful for runtimes
-  using OGRE that should be executed only on main thread. Defaults to
-  `NEVER_MAIN_THREAD`.
+### `<mainThread>`
+The runtime will be executed only on the main thread or in a thread. This is
+useful for runtimes using OGRE that should be executed only on main thread. If
+not given a runtime may be executed on any thread.
+
+### `<paused>`
+By default runtimes start in running mode and will be executed after
+framework initialization. The empty `<paused />` tag overrides this behavior
+and sets it to pause mode. Use `resumeRuntime()` inside modules to start
+a pausing runtime.
 
 ## `<modulesToEnable>`
 
@@ -97,11 +102,10 @@ For each module that should be available there must be a module node.
   library.) On linux this will look for a shared library called
   `lib${realName}.so`.
 
-### `<executionType>`
-- *content*: enum `ONLY_MAIN_THREAD`, `NEVER_MAIN_THREAD`. The module will be
-  executed only on the main thread or only on threads in the thread pool. This
-  is useful for modules using OGRE that should be executed only on main thread.
-  Defaults to `NEVER_MAIN_THREAD`.
+### `<mainThread>`
+The module will be executed only on the main thread. This is useful for modules
+using OGRE that should be executed only on main thread. If not given a module
+may be executed on any thread.
 
 ### `<channelMapping>`
 
