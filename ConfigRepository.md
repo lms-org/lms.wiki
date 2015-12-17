@@ -12,6 +12,9 @@ There is a config repo draft called
   - **modules** - Folder containing all modules as git submodules
     - **CMakeLists.txt**
     - **CMakeData.txt**
+  - **services** - Folder containing all services as git submodules
+    - **CMakeLists.txt**
+    - **CMakeData.txt**
   - **libraries** - Folder containing all libraries as git submodules
     - **CMakeLists.txt**
     - **CMakeData.txt**

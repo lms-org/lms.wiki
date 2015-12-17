@@ -5,6 +5,7 @@
     * Framework Contents
         * [[Config Repository|ConfigRepository]]
         * [[Module|Module]]
+        * [[Service|Service]]
         * [[Library|Library]]
         * [[Runtime|Runtime]]
     * Framework Features

@@ -55,7 +55,7 @@ was too long.
 
 | Attribute | Value                       | Description              |
 | :-------- | :-------------------------- | :------------------------|
-| enabled   | boolean, required           | enable/disable the clock |
+| sleep     | boolean, required           | enable/disable sleeps    |
 | unit      | enum (hz, ms, us), required | cycle rate's unit        |
 | value     | positive integer, required  | cycle rate's value       |
 
