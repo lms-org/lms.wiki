@@ -12,7 +12,7 @@ _framework_conf.xml_
 ```xml
 <framework>
   <execution>
-    <clock enabled="true" unit="hz" value="100" />
+    <clock sleep="true" unit="hz" value="100" />
   </execution>
   <modulesToEnable logLevel="INFO">
     <module logLevel="WARN">scheduler</module>
