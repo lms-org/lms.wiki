@@ -81,9 +81,11 @@ exported as a graphviz dot file. Use the dot command line programm to convert
 these into PNG or SVG.
 
 ```sh
-./lms --dot-file output
-dot -Tpng output.dot > output.png
-xdg-open output.png
+./lms --dag
+
+# This is done automatically on linux:
+# dot -Tpng output.dot > output.png
+# xdg-open output.png
 ```
 
 Install the graphviz package for your system:
