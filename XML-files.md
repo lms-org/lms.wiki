@@ -22,7 +22,7 @@ _framework_conf.xml_
   <module>
     <name>my_camera</name>
     <realName>image_importer</realName>
-    <channelMapping from="IMAGE" to="RAW_CAMERA_IMAGE" priority="10" />
+    <channelHint name="IMAGE" mapTo="RAW_CAMERA_IMAGE" priority="10" />
     <config src="my_camera.lconf" />
   </module>
 
@@ -51,13 +51,17 @@ _scheduler.xml_
 
 Has the same functionality as the deprecated scheduler module: Make sure a
 given cycle-rate is followed by sleeping the remaining time or warn if a cycle
-was too long.
+was too long. **compensate** tries to balance sleep time over several cycle if
+enabled, defaults to false. The **watchDog** warns if a module takes more time
+to execute then specified by this attribute.
 
-| Attribute | Value                       | Description              |
-| :-------- | :-------------------------- | :------------------------|
-| sleep     | boolean, required           | enable/disable sleeps    |
-| unit      | enum (hz, ms, us), required | cycle rate's unit        |
-| value     | positive integer, required  | cycle rate's value       |
+| Attribute  | Value                       | Description                 |
+| :--------- | :-------------------------- | :-------------------------- |
+| sleep      | boolean, required           | enable/disable sleeps       |
+| unit       | enum (hz, ms, us), required | cycle rate's unit           |
+| value      | positive integer, required  | cycle rate's value          |
+| compensate | boolean, optional           | enable/disable compensation |
+| watchDog   | positive integer, required  | warning if module too slow  |
 
 **Available units**
 - *hz* - hertz, 1/s
@@ -107,7 +111,7 @@ The module will be executed only on the main thread. This is useful for modules
 using OGRE that should be executed only on main thread. If not given a module
 may be executed on any thread.
 
-### `<channelMapping>`
+### `<channelMapping>` *(deprecated)*
 
 If a module requests access to a datachannel then the request can be redirected
 to another channel with this tag.
@@ -116,6 +120,23 @@ to another channel with this tag.
 | :-------- | :---------------- | :---------------------------- |
 | from      | string, required  | requested data channel        |
 | to        | string, required  | redirect to this data channel |
+| priority  | integer, optional | priority for the channel      |
+
+- **priority** defaults to 0. Modules with higher priorities will be executed
+  earlier in the cycle to access the data channel.
+
+### `<channelHint>`
+
+If a module requests access to a datachannel then the request can be redirected
+to another channel with this tag.
+
+Difference to `<channelMapping>`: The former `to` attribute was renamed to
+`mapTo` is now optional and defaults to the value of `name`.
+
+| Attribute | Value             | Description                   |
+| :-------- | :---------------- | :---------------------------- |
+| name      | string, required  | requested data channel        |
+| mapTo     | string, optional  | redirect to this data channel |
 | priority  | integer, optional | priority for the channel      |
 
 - **priority** defaults to 0. Modules with higher priorities will be executed
@@ -150,6 +171,10 @@ A referenced in XML will be installed in the framework during startup.
 
 ### `<config>`
 See `<module>/<config>`.
+
+### `<logLevel>`
+Set the logging threshold of this service. May be set to **ALL**, **DEBUG**,
+**INFO**, **WARN**, **ERROR* or **OFF**.
 
 ## `<logging>`
 Use an instance of `lms::logging::ThresholdFilter` for all logging messages.
