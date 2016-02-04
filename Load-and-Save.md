@@ -12,7 +12,7 @@ a file by executing `saveLogFile("save.dat")` or `saveLogDir("images")` for
 a directory. You must check availability of the `saveLog*` methods by calling
 `isEnableSave()` beforehand.
 
-You may use `--enable-save-tag "What is was doing"` to append a tag to the
+You may use `--enable-save-tag "What I was doing"` to append a tag to the
 automatically chosen directory name. This may help you later to find
 the correct path for loading.
 
